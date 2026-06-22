@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maths Challenge Bank</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #2D2A4A;
+    --slate: #5B5775;
+    --coral: #F2785C;
+    --coral-dark: #D9583E;
+    --cream: #FBF8F3;
+    --sage: #7FA88E;
+    --sage-light: #E4EFE8;
+    --card-border: #E8E3DA;
+    --shadow: 0 4px 16px rgba(45, 42, 74, 0.08);
+    --radius: 18px;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    min-height: 100vh;
+  }
+
+  .app {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 24px 20px 60px;
+  }
+
+  /* HEADER */
+  .top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 28px;
+  }
+
+  .brand {
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 700;
+    font-size: 1.5rem;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .brand-mark {
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    background: var(--coral);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.2rem;
+    transform: rotate(-6deg);
+  }
+
+  .student-chip {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: white;
+    border: 1px solid var(--card-border);
+    border-radius: 999px;
+    padding: 6px 14px 6px 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--slate);
+    cursor: pointer;
+  }
+
+  .student-chip:hover { border-color: var(--coral); }
+
+  .avatar-dot {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--sage);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    font-weight: 700;
+    font-family: 'Fredoka', sans-serif;
+  }
+
+  /* SCREENS */
+  .screen { display: none; }
+  .screen.active { display: block; animation: fadeIn 0.35s ease; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* WELCOME SCREEN */
+  .welcome-hero {
+    text-align: center;
+    padding: 40px 20px 30px;
+  }
+
+  .welcome-hero h1 {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 2rem;
+    line-height: 1.2;
+    margin: 0 0 10px;
+  }
+
+  .welcome-hero p {
+    color: var(--slate);
+    font-size: 1rem;
+    margin: 0;
+    max-width: 380px;
+    margin: 0 auto;
+  }
+
+  .name-select-wrap {
+    margin-top: 32px;
+    max-width: 340px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .name-select-wrap label {
+    display: block;
+    font-weight: 600;
+    font-size: 0.9rem;
+    margin-bottom: 8px;
+    color: var(--slate);
+  }
+
+  select#student-select {
+    width: 100%;
+    padding: 14px 16px;
+    font-size: 1rem;
+    font-family: 'Inter', sans-serif;
+    border: 2px solid var(--card-border);
+    border-radius: 14px;
+    background: white;
+    color: var(--ink);
+    appearance: none;
+    cursor: pointer;
+    transition: border-color 0.2s;
+  }
+
+  select#student-select:focus {
+    outline: none;
+    border-color: var(--coral);
+  }
+
+  .go-btn {
+    margin-top: 16px;
+    width: 100%;
+    padding: 14px;
+    font-size: 1rem;
+    font-weight: 700;
+    font-family: 'Fredoka', sans-serif;
+    color: white;
+    background: var(--coral);
+    border: none;
+    border-radius: 14px;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+  }
+
+  .go-btn:hover { background: var(--coral-dark); }
+  .go-btn:active { transform: scale(0.98); }
+  .go-btn:disabled { background: var(--card-border); cursor: not-allowed; color: var(--slate); }
+
+  /* TOPIC GRID */
+  .section-title {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin: 0 0 4px;
+  }
+
+  .section-sub {
+    color: var(--slate);
+    font-size: 0.9rem;
+    margin: 0 0 20px;
+  }
+
+  .topic-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+
+  @media (max-width: 480px) {
+    .topic-grid { grid-template-columns: 1fr; }
+  }
+
+  .topic-card {
+    background: white;
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius);
+    padding: 18px;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .topic-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow);
+    border-color: var(--coral);
+  }
+
+  .topic-card .topic-name {
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 600;
+    font-size: 1.05rem;
+    line-height: 1.3;
+  }
+
+  .topic-progress-bar {
+    height: 6px;
+    background: var(--card-border);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .topic-progress-fill {
+    height: 100%;
+    background: var(--sage);
+    border-radius: 999px;
+    transition: width 0.4s ease;
+  }
+
+  .topic-meta {
+    font-size: 0.8rem;
+    color: var(--slate);
+    font-weight: 500;
+  }
+
+  /* QUESTION SCREEN */
+  .q-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+  }
+
+  .back-btn {
+    background: none;
+    border: none;
+    color: var(--slate);
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 0;
+  }
+
+  .back-btn:hover { color: var(--coral); }
+
+  .q-counter {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--slate);
+    background: white;
+    border: 1px solid var(--card-border);
+    padding: 6px 12px;
+    border-radius: 999px;
+  }
+
+  .q-card {
+    background: white;
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius);
+    padding: 28px 24px;
+    box-shadow: var(--shadow);
+  }
+
+  .q-tags {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+  }
+
+  .tag {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 5px 10px;
+    border-radius: 999px;
+  }
+
+  .tag-topic {
+    background: var(--sage-light);
+    color: var(--sage);
+  }
+
+  .tag-difficulty-hard {
+    background: #FCE9E3;
+    color: var(--coral-dark);
+  }
+
+  .tag-difficulty-hot {
+    background: #2D2A4A;
+    color: white;
+  }
+
+  .q-text {
+    font-size: 1.1rem;
+    line-height: 1.7;
+    color: var(--ink);
+    white-space: pre-wrap;
+  }
+
+  .q-image {
+    margin-top: 18px;
+    max-width: 100%;
+    border-radius: 12px;
+    border: 1px solid var(--card-border);
+  }
+
+  .q-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 26px;
+  }
+
+  .nav-btn {
+    flex: 0 0 auto;
+    padding: 14px 18px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    font-family: 'Inter', sans-serif;
+    border: 2px solid var(--card-border);
+    background: white;
+    color: var(--ink);
+    border-radius: 14px;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+  }
+
+  .nav-btn:hover { border-color: var(--ink); }
+  .nav-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+  .done-btn {
+    flex: 1;
+    padding: 14px 18px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    font-family: 'Fredoka', sans-serif;
+    border: none;
+    background: var(--sage);
+    color: white;
+    border-radius: 14px;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .done-btn:hover { background: #6B9579; }
+  .done-btn:active { transform: scale(0.98); }
+
+  .done-btn.is-done {
+    background: var(--sage-light);
+    color: var(--sage);
+    cursor: default;
+  }
+
+  .done-btn.is-done:hover { background: var(--sage-light); }
+
+  /* TOAST */
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: var(--ink);
+    color: white;
+    padding: 12px 22px;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    opacity: 0;
+    transition: opacity 0.25s, transform 0.25s;
+    pointer-events: none;
+    z-index: 100;
+    white-space: nowrap;
+  }
+
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  /* LOADING */
+  .loading-state {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--slate);
+  }
+
+  .spinner {
+    width: 32px;
+    height: 32px;
+    border: 3px solid var(--card-border);
+    border-top-color: var(--coral);
+    border-radius: 50%;
+    margin: 0 auto 16px;
+    animation: spin 0.8s linear infinite;
+  }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--slate);
+  }
+
+  .empty-state .icon {
+    font-size: 2.5rem;
+    margin-bottom: 12px;
+  }
+</style>
+</head>
+<body>
+
+<div class="app">
+
+  <div class="top-bar">
+    <div class="brand">
+      <div class="brand-mark">∑</div>
+      Maths Challenge Bank
+    </div>
+    <div class="student-chip" id="student-chip" style="display:none;" onclick="switchStudent()">
+      <span class="avatar-dot" id="avatar-dot">?</span>
+      <span id="chip-name"></span>
+    </div>
+  </div>
+
+  <!-- WELCOME SCREEN -->
+  <div class="screen active" id="screen-welcome">
+    <div class="welcome-hero">
+      <h1>Ready for a challenge?</h1>
+      <p>Pick your name to start exploring tricky word problems and brain-bending puzzles.</p>
+      <div class="name-select-wrap">
+        <label for="student-select">Who's solving today?</label>
+        <select id="student-select">
+          <option value="">Loading names...</option>
+        </select>
+        <button class="go-btn" id="go-btn" disabled onclick="enterApp()">Let's go</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOPIC SELECTION SCREEN -->
+  <div class="screen" id="screen-topics">
+    <div class="section-title">Choose a topic</div>
+    <p class="section-sub">Tap a topic to start working through its challenges.</p>
+    <div class="topic-grid" id="topic-grid">
+      <div class="loading-state" style="grid-column: 1 / -1;">
+        <div class="spinner"></div>
+        Loading questions...
+      </div>
+    </div>
+  </div>
+
+  <!-- QUESTION SCREEN -->
+  <div class="screen" id="screen-question">
+    <div class="q-header">
+      <button class="back-btn" onclick="showTopics()">← Topics</button>
+      <span class="q-counter" id="q-counter">1 / 10</span>
+    </div>
+    <div class="q-card">
+      <div class="q-tags">
+        <span class="tag tag-topic" id="q-topic-tag"></span>
+        <span class="tag" id="q-difficulty-tag"></span>
+      </div>
+      <div class="q-text" id="q-text"></div>
+      <img id="q-image" class="q-image" style="display:none;" alt="Question diagram">
+      <div class="q-actions">
+        <button class="nav-btn" id="prev-btn" onclick="prevQuestion()">← Prev</button>
+        <button class="done-btn" id="done-btn" onclick="toggleDone()">
+          <span id="done-btn-text">Mark as done ✓</span>
+        </button>
+        <button class="nav-btn" id="next-btn" onclick="nextQuestion()">Next →</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  const API_URL = 'https://script.google.com/macros/s/AKfycbzkg-Om6K3JrY1diCC_q4-HzRMv94Fa5zd2IrxzXNBQtUQ24vVog5mtsEZz90SRYcna3Q/exec';
+
+  let allQuestions = [];
+  let topics = [];
+  let currentTopic = null;
+  let currentIndex = 0;
+  let currentStudent = '';
+  let doneIds = new Set();
+
+  // ---- JSONP helper (bypasses CORS for GET requests) ----
+  function jsonp(url) {
+    return new Promise((resolve, reject) => {
+      const cbName = 'cb_' + Math.random().toString(36).slice(2);
+      const script = document.createElement('script');
+      const timeout = setTimeout(() => {
+        cleanup();
+        reject(new Error('JSONP timeout'));
+      }, 10000);
+
+      window[cbName] = (data) => {
+        cleanup();
+        resolve(data);
+      };
+
+      function cleanup() {
+        clearTimeout(timeout);
+        delete window[cbName];
+        if (script.parentNode) script.parentNode.removeChild(script);
+      }
+
+      script.onerror = () => { cleanup(); reject(new Error('JSONP error')); };
+      script.src = url + (url.includes('?') ? '&' : '?') + 'callback=' + cbName;
+      document.head.appendChild(script);
+    });
+  }
+
+  // ---- INIT ----
+  async function init() {
+    const savedName = localStorage.getItem('mcb_student');
+    loadStudents(savedName);
+    loadQuestions();
+  }
+
+  async function loadStudents(savedName) {
+    try {
+      const students = await jsonp(`${API_URL}?action=getStudents`);
+      const select = document.getElementById('student-select');
+      select.innerHTML = '<option value="">Select your name...</option>';
+      students.forEach(name => {
+        const opt = document.createElement('option');
+        opt.value = name;
+        opt.textContent = name;
+        select.appendChild(opt);
+      });
+      document.getElementById('go-btn').disabled = false;
+      select.addEventListener('change', () => {
+        document.getElementById('go-btn').disabled = !select.value;
+      });
+
+      if (savedName && students.includes(savedName)) {
+        select.value = savedName;
+        document.getElementById('go-btn').disabled = false;
+        enterApp();
+      }
+    } catch (err) {
+      document.getElementById('student-select').innerHTML = '<option value="">Could not load names</option>';
+      showToast('Could not load student list. Check connection.');
+    }
+  }
+
+  async function loadQuestions() {
+    try {
+      allQuestions = await jsonp(`${API_URL}?action=getQuestions`);
+      buildTopics();
+    } catch (err) {
+      document.getElementById('topic-grid').innerHTML = '<div class="empty-state" style="grid-column:1/-1;"><div class="icon">⚠️</div>Could not load questions.<br>Check your connection and try again.</div>';
+    }
+  }
+
+  function buildTopics() {
+    const topicMap = {};
+    allQuestions.forEach(q => {
+      if (!topicMap[q.topic]) topicMap[q.topic] = [];
+      topicMap[q.topic].push(q);
+    });
+    topics = Object.keys(topicMap).map(name => ({ name, questions: topicMap[name] }));
+    renderTopics();
+  }
+
+  // ---- ENTER APP ----
+  function enterApp() {
+    const select = document.getElementById('student-select');
+    currentStudent = select.value;
+    if (!currentStudent) return;
+    localStorage.setItem('mcb_student', currentStudent);
+
+    document.getElementById('chip-name').textContent = currentStudent;
+    document.getElementById('avatar-dot').textContent = currentStudent.charAt(0).toUpperCase();
+    document.getElementById('student-chip').style.display = 'flex';
+
+    loadProgress().then(() => {
+      showTopics();
+    });
+  }
+
+  function switchStudent() {
+    localStorage.removeItem('mcb_student');
+    document.getElementById('student-chip').style.display = 'none';
+    document.getElementById('student-select').value = '';
+    document.getElementById('go-btn').disabled = true;
+    showScreen('screen-welcome');
+  }
+
+  async function loadProgress() {
+    try {
+      const ids = await jsonp(`${API_URL}?action=getProgress&name=${encodeURIComponent(currentStudent)}`);
+      doneIds = new Set(ids);
+    } catch (err) {
+      doneIds = new Set();
+    }
+  }
+
+  // ---- SCREEN MANAGEMENT ----
+  function showScreen(id) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+  }
+
+  function showTopics() {
+    renderTopics();
+    showScreen('screen-topics');
+  }
+
+  function renderTopics() {
+    const grid = document.getElementById('topic-grid');
+    if (topics.length === 0) {
+      grid.innerHTML = '<div class="empty-state" style="grid-column:1/-1;"><div class="icon">📭</div>No questions yet. Check back soon!</div>';
+      return;
+    }
+    grid.innerHTML = '';
+    topics.forEach((topic, idx) => {
+      const total = topic.questions.length;
+      const done = topic.questions.filter(q => doneIds.has(q.id)).length;
+      const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+
+      const card = document.createElement('div');
+      card.className = 'topic-card';
+      card.onclick = () => openTopic(idx);
+      card.innerHTML = `
+        <div class="topic-name">${escapeHtml(topic.name)}</div>
+        <div class="topic-progress-bar"><div class="topic-progress-fill" style="width:${pct}%"></div></div>
+        <div class="topic-meta">${done} / ${total} done</div>
+      `;
+      grid.appendChild(card);
+    });
+  }
+
+  function openTopic(idx) {
+    currentTopic = topics[idx];
+    currentIndex = 0;
+    renderQuestion();
+    showScreen('screen-question');
+  }
+
+  // ---- QUESTION RENDERING ----
+  function renderQuestion() {
+    const q = currentTopic.questions[currentIndex];
+    const total = currentTopic.questions.length;
+
+    document.getElementById('q-counter').textContent = `${currentIndex + 1} / ${total}`;
+    document.getElementById('q-topic-tag').textContent = q.topic;
+
+    const diffTag = document.getElementById('q-difficulty-tag');
+    diffTag.textContent = q.difficulty;
+    diffTag.className = 'tag ' + (String(q.difficulty).toUpperCase().includes('HOT') ? 'tag-difficulty-hot' : 'tag-difficulty-hard');
+
+    document.getElementById('q-text').textContent = q.question;
+
+    const img = document.getElementById('q-image');
+    if (q.imageUrl) {
+      img.src = q.imageUrl;
+      img.style.display = 'block';
+    } else {
+      img.style.display = 'none';
+    }
+
+    document.getElementById('prev-btn').disabled = currentIndex === 0;
+    document.getElementById('next-btn').disabled = currentIndex === total - 1;
+
+    updateDoneButton();
+  }
+
+  function updateDoneButton() {
+    const q = currentTopic.questions[currentIndex];
+    const btn = document.getElementById('done-btn');
+    const txt = document.getElementById('done-btn-text');
+    if (doneIds.has(q.id)) {
+      btn.classList.add('is-done');
+      txt.textContent = 'Done! ✓';
+    } else {
+      btn.classList.remove('is-done');
+      txt.textContent = 'Mark as done ✓';
+    }
+  }
+
+  function prevQuestion() {
+    if (currentIndex > 0) {
+      currentIndex--;
+      renderQuestion();
+    }
+  }
+
+  function nextQuestion() {
+    if (currentIndex < currentTopic.questions.length - 1) {
+      currentIndex++;
+      renderQuestion();
+    }
+  }
+
+  async function toggleDone() {
+    const q = currentTopic.questions[currentIndex];
+    if (doneIds.has(q.id)) return;
+
+    doneIds.add(q.id);
+    updateDoneButton();
+    showToast('Nice work! Added to your bank 🎉');
+
+    try {
+      await jsonp(`${API_URL}?action=markDone&name=${encodeURIComponent(currentStudent)}&questionId=${encodeURIComponent(q.id)}`);
+    } catch (err) {
+      // silently fail, local state already updated
+    }
+  }
+
+  // ---- UTIL ----
+  function showToast(msg) {
+    const toast = document.getElementById('toast');
+    toast.textContent = msg;
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 2200);
+  }
+
+  function escapeHtml(str) {
+    const div = document.createElement('div');
+    div.textContent = str;
+    return div.innerHTML;
+  }
+
+  init();
+</script>
+
+</body>
+</html>
