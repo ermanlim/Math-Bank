@@ -495,7 +495,6 @@
     <div class="q-card">
       <div class="q-tags">
         <span class="tag tag-topic" id="q-topic-tag"></span>
-        <span class="tag" id="q-difficulty-tag"></span>
       </div>
       <div class="q-text" id="q-text"></div>
       <img id="q-image" class="q-image" style="display:none;" alt="Question diagram">
@@ -545,7 +544,8 @@
       }
 
       script.onerror = () => { cleanup(); reject(new Error('JSONP error')); };
-      script.src = url + (url.includes('?') ? '&' : '?') + 'callback=' + cbName;
+      const sep = url.includes('?') ? '&' : '?';
+      script.src = url + sep + 'callback=' + cbName + '&t=' + Date.now();
       document.head.appendChild(script);
     });
   }
@@ -685,11 +685,6 @@
 
     document.getElementById('q-counter').textContent = `${currentIndex + 1} / ${total}`;
     document.getElementById('q-topic-tag').textContent = q.topic;
-
-    const diffTag = document.getElementById('q-difficulty-tag');
-    diffTag.textContent = q.difficulty;
-    diffTag.className = 'tag ' + (String(q.difficulty).toUpperCase().includes('HOT') ? 'tag-difficulty-hot' : 'tag-difficulty-hard');
-
     document.getElementById('q-text').textContent = q.question;
 
     const img = document.getElementById('q-image');
