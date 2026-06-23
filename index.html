@@ -384,10 +384,9 @@
   .done-btn.is-done {
     background: var(--sage-light);
     color: var(--sage);
-    cursor: default;
   }
 
-  .done-btn.is-done:hover { background: var(--sage-light); }
+  .done-btn.is-done:hover { background: #d0e6d8; }
 
   /* TOAST */
   .toast {
@@ -707,7 +706,7 @@
     const txt = document.getElementById('done-btn-text');
     if (doneIds.has(q.id)) {
       btn.classList.add('is-done');
-      txt.textContent = 'Done! ✓';
+      txt.textContent = 'Done ✓ — click to unmark';
     } else {
       btn.classList.remove('is-done');
       txt.textContent = 'Mark as done ✓';
@@ -730,16 +729,23 @@
 
   async function toggleDone() {
     const q = currentTopic.questions[currentIndex];
-    if (doneIds.has(q.id)) return;
 
-    doneIds.add(q.id);
-    updateDoneButton();
-    showToast('Nice work! Added to your bank 🎉');
-
-    try {
-      await jsonp(`${API_URL}?action=markDone&name=${encodeURIComponent(currentStudent)}&questionId=${encodeURIComponent(q.id)}`);
-    } catch (err) {
-      // silently fail, local state already updated
+    if (doneIds.has(q.id)) {
+      // Unmark
+      doneIds.delete(q.id);
+      updateDoneButton();
+      showToast('Unmarked — you can redo this one!');
+      try {
+        await jsonp(`${API_URL}?action=unmarkDone&name=${encodeURIComponent(currentStudent)}&questionId=${encodeURIComponent(q.id)}`);
+      } catch (err) {}
+    } else {
+      // Mark done
+      doneIds.add(q.id);
+      updateDoneButton();
+      showToast('Nice work! Added to your bank 🎉');
+      try {
+        await jsonp(`${API_URL}?action=markDone&name=${encodeURIComponent(currentStudent)}&questionId=${encodeURIComponent(q.id)}`);
+      } catch (err) {}
     }
   }
 
