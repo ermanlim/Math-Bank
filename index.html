@@ -123,9 +123,8 @@
   .welcome-hero p {
     color: var(--slate);
     font-size: 1rem;
-    margin: 0;
-    max-width: 380px;
     margin: 0 auto;
+    max-width: 380px;
   }
 
   .name-select-wrap {
@@ -313,16 +312,6 @@
     color: var(--sage);
   }
 
-  .tag-difficulty-hard {
-    background: #FCE9E3;
-    color: var(--coral-dark);
-  }
-
-  .tag-difficulty-hot {
-    background: #2D2A4A;
-    color: white;
-  }
-
   .q-text {
     font-size: 1.1rem;
     line-height: 1.7;
@@ -337,10 +326,86 @@
     border: 1px solid var(--card-border);
   }
 
+  /* ANSWER REVEAL SECTION */
+  .reveal-section {
+    margin-top: 20px;
+    border-top: 1px solid var(--card-border);
+    padding-top: 18px;
+  }
+
+  .reveal-btn {
+    width: 100%;
+    padding: 12px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    font-family: 'Fredoka', sans-serif;
+    border: 2px dashed var(--coral);
+    background: white;
+    color: var(--coral);
+    border-radius: 14px;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+  }
+
+  .reveal-btn:hover {
+    background: #FEF0EC;
+  }
+
+  .answer-box {
+    display: none;
+    margin-top: 16px;
+    background: #FEF9F0;
+    border: 1px solid #F5DFA8;
+    border-radius: 14px;
+    padding: 18px 20px;
+  }
+
+  .answer-box.visible { display: block; animation: fadeIn 0.3s ease; }
+
+  .answer-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #B8860B;
+    margin-bottom: 6px;
+  }
+
+  .answer-value {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 14px;
+  }
+
+  .solution-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #B8860B;
+    margin-bottom: 6px;
+  }
+
+  .solution-text {
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: var(--slate);
+    white-space: pre-wrap;
+  }
+
+  .solution-image {
+    margin-top: 12px;
+    max-width: 100%;
+    border-radius: 10px;
+    border: 1px solid #F5DFA8;
+  }
+
+  /* Q ACTIONS */
   .q-actions {
     display: flex;
     gap: 12px;
-    margin-top: 26px;
+    margin-top: 24px;
   }
 
   .nav-btn {
@@ -354,7 +419,7 @@
     color: var(--ink);
     border-radius: 14px;
     cursor: pointer;
-    transition: border-color 0.15s, background 0.15s;
+    transition: border-color 0.15s;
   }
 
   .nav-btn:hover { border-color: var(--ink); }
@@ -388,6 +453,81 @@
 
   .done-btn.is-done:hover { background: #d0e6d8; }
 
+  /* CONFIRMATION MODAL */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(45, 42, 74, 0.5);
+    z-index: 200;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  .modal-overlay.active { display: flex; animation: fadeIn 0.2s ease; }
+
+  .modal {
+    background: white;
+    border-radius: var(--radius);
+    padding: 28px 24px;
+    max-width: 380px;
+    width: 100%;
+    box-shadow: 0 8px 32px rgba(45, 42, 74, 0.18);
+    text-align: center;
+  }
+
+  .modal-icon { font-size: 2.2rem; margin-bottom: 12px; }
+
+  .modal h3 {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 1.3rem;
+    margin: 0 0 8px;
+    color: var(--ink);
+  }
+
+  .modal p {
+    font-size: 0.95rem;
+    color: var(--slate);
+    margin: 0 0 22px;
+    line-height: 1.5;
+  }
+
+  .modal-actions {
+    display: flex;
+    gap: 10px;
+  }
+
+  .modal-cancel {
+    flex: 1;
+    padding: 12px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    font-family: 'Inter', sans-serif;
+    border: 2px solid var(--card-border);
+    background: white;
+    color: var(--slate);
+    border-radius: 12px;
+    cursor: pointer;
+  }
+
+  .modal-cancel:hover { border-color: var(--slate); }
+
+  .modal-confirm {
+    flex: 1;
+    padding: 12px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    font-family: 'Fredoka', sans-serif;
+    border: none;
+    background: var(--coral);
+    color: white;
+    border-radius: 12px;
+    cursor: pointer;
+  }
+
+  .modal-confirm:hover { background: var(--coral-dark); }
+
   /* TOAST */
   .toast {
     position: fixed;
@@ -412,7 +552,7 @@
     transform: translateX(-50%) translateY(0);
   }
 
-  /* LOADING */
+  /* LOADING / EMPTY */
   .loading-state {
     text-align: center;
     padding: 60px 20px;
@@ -437,10 +577,7 @@
     color: var(--slate);
   }
 
-  .empty-state .icon {
-    font-size: 2.5rem;
-    margin-bottom: 12px;
-  }
+  .empty-state .icon { font-size: 2.5rem; margin-bottom: 12px; }
 </style>
 </head>
 <body>
@@ -461,14 +598,14 @@
   <!-- WELCOME SCREEN -->
   <div class="screen active" id="screen-welcome">
     <div class="welcome-hero">
-      <h1>Ready for a challenge?</h1>
+      <h1>Ready for a challenge? 🧠</h1>
       <p>Pick your name to start exploring tricky word problems and brain-bending puzzles.</p>
       <div class="name-select-wrap">
         <label for="student-select">Who's solving today?</label>
         <select id="student-select">
           <option value="">Loading names...</option>
         </select>
-        <button class="go-btn" id="go-btn" disabled onclick="enterApp()">Let's go</button>
+        <button class="go-btn" id="go-btn" disabled onclick="enterApp()">Let's go →</button>
       </div>
     </div>
   </div>
@@ -497,6 +634,21 @@
       </div>
       <div class="q-text" id="q-text"></div>
       <img id="q-image" class="q-image" style="display:none;" alt="Question diagram">
+
+      <!-- REVEAL ANSWER SECTION -->
+      <div class="reveal-section">
+        <button class="reveal-btn" id="reveal-btn" onclick="askReveal()">💡 Reveal Answer</button>
+        <div class="answer-box" id="answer-box">
+          <div class="answer-label">Answer</div>
+          <div class="answer-value" id="answer-value"></div>
+          <div id="solution-wrap" style="display:none;">
+            <div class="solution-label">Worked Solution</div>
+            <div class="solution-text" id="solution-text"></div>
+            <img id="solution-image" class="solution-image" style="display:none;" alt="Solution diagram">
+          </div>
+        </div>
+      </div>
+
       <div class="q-actions">
         <button class="nav-btn" id="prev-btn" onclick="prevQuestion()">← Prev</button>
         <button class="done-btn" id="done-btn" onclick="toggleDone()">
@@ -507,6 +659,19 @@
     </div>
   </div>
 
+</div>
+
+<!-- CONFIRMATION MODAL -->
+<div class="modal-overlay" id="modal-overlay">
+  <div class="modal">
+    <div class="modal-icon">🤔</div>
+    <h3>Checked your working?</h3>
+    <p>Make sure you've given it your best shot before peeking at the answer!</p>
+    <div class="modal-actions">
+      <button class="modal-cancel" onclick="closeModal()">Let me try again</button>
+      <button class="modal-confirm" onclick="confirmReveal()">Yes, show me!</button>
+    </div>
+  </div>
 </div>
 
 <div class="toast" id="toast"></div>
@@ -521,28 +686,19 @@
   let currentStudent = '';
   let doneIds = new Set();
 
-  // ---- JSONP helper (bypasses CORS for GET requests) ----
+  // ---- JSONP ----
   function jsonp(url) {
     return new Promise((resolve, reject) => {
       const cbName = 'cb_' + Math.random().toString(36).slice(2);
       const script = document.createElement('script');
-      const timeout = setTimeout(() => {
-        cleanup();
-        reject(new Error('JSONP timeout'));
-      }, 10000);
-
-      window[cbName] = (data) => {
-        cleanup();
-        resolve(data);
-      };
-
+      const timeout = setTimeout(() => { cleanup(); reject(new Error('Timeout')); }, 10000);
+      window[cbName] = (data) => { cleanup(); resolve(data); };
       function cleanup() {
         clearTimeout(timeout);
         delete window[cbName];
         if (script.parentNode) script.parentNode.removeChild(script);
       }
-
-      script.onerror = () => { cleanup(); reject(new Error('JSONP error')); };
+      script.onerror = () => { cleanup(); reject(new Error('Error')); };
       const sep = url.includes('?') ? '&' : '?';
       script.src = url + sep + 'callback=' + cbName + '&t=' + Date.now();
       document.head.appendChild(script);
@@ -571,7 +727,6 @@
       select.addEventListener('change', () => {
         document.getElementById('go-btn').disabled = !select.value;
       });
-
       if (savedName && students.includes(savedName)) {
         select.value = savedName;
         document.getElementById('go-btn').disabled = false;
@@ -588,7 +743,7 @@
       allQuestions = await jsonp(`${API_URL}?action=getQuestions`);
       buildTopics();
     } catch (err) {
-      document.getElementById('topic-grid').innerHTML = '<div class="empty-state" style="grid-column:1/-1;"><div class="icon">⚠️</div>Could not load questions.<br>Check your connection and try again.</div>';
+      document.getElementById('topic-grid').innerHTML = '<div class="empty-state" style="grid-column:1/-1;"><div class="icon">⚠️</div>Could not load questions.</div>';
     }
   }
 
@@ -603,19 +758,16 @@
   }
 
   // ---- ENTER APP ----
-  function enterApp() {
+  async function enterApp() {
     const select = document.getElementById('student-select');
     currentStudent = select.value;
     if (!currentStudent) return;
     localStorage.setItem('mcb_student', currentStudent);
-
     document.getElementById('chip-name').textContent = currentStudent;
     document.getElementById('avatar-dot').textContent = currentStudent.charAt(0).toUpperCase();
     document.getElementById('student-chip').style.display = 'flex';
-
-    loadProgress().then(() => {
-      showTopics();
-    });
+    await loadProgress();
+    showTopics();
   }
 
   function switchStudent() {
@@ -635,7 +787,7 @@
     }
   }
 
-  // ---- SCREEN MANAGEMENT ----
+  // ---- SCREENS ----
   function showScreen(id) {
     document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
     document.getElementById(id).classList.add('active');
@@ -657,7 +809,6 @@
       const total = topic.questions.length;
       const done = topic.questions.filter(q => doneIds.has(q.id)).length;
       const pct = total > 0 ? Math.round((done / total) * 100) : 0;
-
       const card = document.createElement('div');
       card.className = 'topic-card';
       card.onclick = () => openTopic(idx);
@@ -677,7 +828,7 @@
     showScreen('screen-question');
   }
 
-  // ---- QUESTION RENDERING ----
+  // ---- QUESTION ----
   function renderQuestion() {
     const q = currentTopic.questions[currentIndex];
     const total = currentTopic.questions.length;
@@ -687,16 +838,23 @@
     document.getElementById('q-text').textContent = q.question;
 
     const img = document.getElementById('q-image');
-    if (q.imageUrl) {
+    if (q.imageUrl && q.imageUrl !== 'undefined' && q.imageUrl.trim() !== '') {
       img.src = q.imageUrl;
       img.style.display = 'block';
     } else {
       img.style.display = 'none';
     }
 
+    // Reset answer reveal
+    document.getElementById('answer-box').classList.remove('visible');
+    document.getElementById('reveal-btn').style.display = 'block';
+    document.getElementById('answer-value').textContent = '';
+    document.getElementById('solution-text').textContent = '';
+    document.getElementById('solution-wrap').style.display = 'none';
+    document.getElementById('solution-image').style.display = 'none';
+
     document.getElementById('prev-btn').disabled = currentIndex === 0;
     document.getElementById('next-btn').disabled = currentIndex === total - 1;
-
     updateDoneButton();
   }
 
@@ -714,38 +872,66 @@
   }
 
   function prevQuestion() {
-    if (currentIndex > 0) {
-      currentIndex--;
-      renderQuestion();
-    }
+    if (currentIndex > 0) { currentIndex--; renderQuestion(); }
   }
 
   function nextQuestion() {
-    if (currentIndex < currentTopic.questions.length - 1) {
-      currentIndex++;
-      renderQuestion();
-    }
+    if (currentIndex < currentTopic.questions.length - 1) { currentIndex++; renderQuestion(); }
   }
 
   async function toggleDone() {
     const q = currentTopic.questions[currentIndex];
-
     if (doneIds.has(q.id)) {
-      // Unmark
       doneIds.delete(q.id);
       updateDoneButton();
-      showToast('Unmarked — you can redo this one!');
-      try {
-        await jsonp(`${API_URL}?action=unmarkDone&name=${encodeURIComponent(currentStudent)}&questionId=${encodeURIComponent(q.id)}`);
-      } catch (err) {}
+      showToast('Unmarked — give it another go!');
+      try { await jsonp(`${API_URL}?action=unmarkDone&name=${encodeURIComponent(currentStudent)}&questionId=${encodeURIComponent(q.id)}`); } catch(e) {}
     } else {
-      // Mark done
       doneIds.add(q.id);
       updateDoneButton();
       showToast('Nice work! Added to your bank 🎉');
-      try {
-        await jsonp(`${API_URL}?action=markDone&name=${encodeURIComponent(currentStudent)}&questionId=${encodeURIComponent(q.id)}`);
-      } catch (err) {}
+      try { await jsonp(`${API_URL}?action=markDone&name=${encodeURIComponent(currentStudent)}&questionId=${encodeURIComponent(q.id)}`); } catch(e) {}
+    }
+  }
+
+  // ---- REVEAL ANSWER ----
+  function askReveal() {
+    document.getElementById('modal-overlay').classList.add('active');
+  }
+
+  function closeModal() {
+    document.getElementById('modal-overlay').classList.remove('active');
+  }
+
+  async function confirmReveal() {
+    closeModal();
+    const q = currentTopic.questions[currentIndex];
+    document.getElementById('reveal-btn').textContent = '⏳ Loading answer...';
+    document.getElementById('reveal-btn').disabled = true;
+
+    try {
+      const data = await jsonp(`${API_URL}?action=getAnswer&questionId=${encodeURIComponent(q.id)}`);
+
+      document.getElementById('answer-value').textContent = data.answer || '—';
+
+      if (data.solution && data.solution.trim() !== '' && data.solution !== 'undefined') {
+        document.getElementById('solution-text').textContent = data.solution;
+        document.getElementById('solution-wrap').style.display = 'block';
+      }
+
+      if (data.solutionImageUrl && data.solutionImageUrl.trim() !== '' && data.solutionImageUrl !== 'undefined') {
+        const solImg = document.getElementById('solution-image');
+        solImg.src = data.solutionImageUrl;
+        solImg.style.display = 'block';
+      }
+
+      document.getElementById('answer-box').classList.add('visible');
+      document.getElementById('reveal-btn').style.display = 'none';
+
+    } catch(err) {
+      showToast('Could not load answer. Try again.');
+      document.getElementById('reveal-btn').textContent = '💡 Reveal Answer';
+      document.getElementById('reveal-btn').disabled = false;
     }
   }
 
@@ -762,6 +948,11 @@
     div.textContent = str;
     return div.innerHTML;
   }
+
+  // Close modal on overlay click
+  document.getElementById('modal-overlay').addEventListener('click', function(e) {
+    if (e.target === this) closeModal();
+  });
 
   init();
 </script>
