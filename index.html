@@ -846,8 +846,11 @@
     }
 
     // Reset answer reveal
+    const revealBtn = document.getElementById('reveal-btn');
     document.getElementById('answer-box').classList.remove('visible');
-    document.getElementById('reveal-btn').style.display = 'block';
+    revealBtn.style.display = 'block';
+    revealBtn.textContent = '💡 Reveal Answer';
+    revealBtn.disabled = false;
     document.getElementById('answer-value').textContent = '';
     document.getElementById('solution-text').textContent = '';
     document.getElementById('solution-wrap').style.display = 'none';
