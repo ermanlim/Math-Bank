@@ -925,9 +925,11 @@
 
       if (data.solutionImageUrl && data.solutionImageUrl.trim() !== '' && data.solutionImageUrl !== 'undefined') {
         const urls = data.solutionImageUrl.split(',').map(u => u.trim()).filter(u => u !== '');
+        console.log('Solution URLs found:', urls.length, urls);
         const wrap = document.getElementById('solution-wrap');
         urls.forEach(url => {
           const finalUrl = convertToDriveEmbed(url);
+          console.log('Original:', url, '→ Final:', finalUrl);
           const img = document.createElement('img');
           img.src = finalUrl;
           img.className = 'solution-image';
