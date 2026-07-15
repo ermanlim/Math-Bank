@@ -644,7 +644,6 @@
           <div id="solution-wrap" style="display:none;">
             <div class="solution-label">Worked Solution</div>
             <div class="solution-text" id="solution-text"></div>
-            <img id="solution-image" class="solution-image" style="display:none;" alt="Solution diagram">
           </div>
         </div>
       </div>
@@ -839,7 +838,7 @@
 
     const img = document.getElementById('q-image');
     if (q.imageUrl && q.imageUrl !== 'undefined' && q.imageUrl.trim() !== '') {
-      img.src = q.imageUrl;
+      img.src = convertToDriveEmbed(q.imageUrl);
       img.style.display = 'block';
     } else {
       img.style.display = 'none';
@@ -854,7 +853,9 @@
     document.getElementById('answer-value').textContent = '';
     document.getElementById('solution-text').textContent = '';
     document.getElementById('solution-wrap').style.display = 'none';
-    document.getElementById('solution-image').style.display = 'none';
+    // Remove any dynamically added solution images
+    const solutionWrap = document.getElementById('solution-wrap');
+    solutionWrap.querySelectorAll('img.solution-image').forEach(img => img.remove());
 
     document.getElementById('prev-btn').disabled = currentIndex === 0;
     document.getElementById('next-btn').disabled = currentIndex === total - 1;
@@ -923,9 +924,18 @@
       }
 
       if (data.solutionImageUrl && data.solutionImageUrl.trim() !== '' && data.solutionImageUrl !== 'undefined') {
-        const solImg = document.getElementById('solution-image');
-        solImg.src = data.solutionImageUrl;
-        solImg.style.display = 'block';
+        const urls = data.solutionImageUrl.split(',').map(u => u.trim()).filter(u => u !== '');
+        const wrap = document.getElementById('solution-wrap');
+        urls.forEach(url => {
+          const finalUrl = convertToDriveEmbed(url);
+          const img = document.createElement('img');
+          img.src = finalUrl;
+          img.className = 'solution-image';
+          img.alt = 'Solution diagram';
+          img.style.display = 'block';
+          wrap.appendChild(img);
+        });
+        document.getElementById('solution-wrap').style.display = 'block';
       }
 
       document.getElementById('answer-box').classList.add('visible');
@@ -939,6 +949,16 @@
   }
 
   // ---- UTIL ----
+  function convertToDriveEmbed(url) {
+    // Handle lh3.googleusercontent.com/d/FILEID
+    let match = url.match(/googleusercontent\.com\/d\/([a-zA-Z0-9_-]+)/);
+    if (match) return `https://drive.google.com/thumbnail?id=${match[1]}&sz=w1000`;
+    // Handle drive.google.com/file/d/FILEID
+    match = url.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
+    if (match) return `https://drive.google.com/thumbnail?id=${match[1]}&sz=w1000`;
+    // Already a thumbnail or other URL — return as-is
+    return url;
+  }
   function showToast(msg) {
     const toast = document.getElementById('toast');
     toast.textContent = msg;
