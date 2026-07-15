@@ -327,6 +327,15 @@
   }
 
   /* ANSWER REVEAL SECTION */
+  .reveal-locked {
+    margin-top: 20px;
+    border-top: 1px solid var(--card-border);
+    padding-top: 16px;
+    font-size: 0.9rem;
+    color: var(--slate);
+    text-align: center;
+    font-weight: 500;
+  }
   .reveal-section {
     margin-top: 20px;
     border-top: 1px solid var(--card-border);
@@ -636,7 +645,10 @@
       <img id="q-image" class="q-image" style="display:none;" alt="Question diagram">
 
       <!-- REVEAL ANSWER SECTION -->
-      <div class="reveal-section">
+      <div class="reveal-locked" id="reveal-locked" style="display:none;">
+        🔒 Mark this question as done to unlock the answer.
+      </div>
+      <div class="reveal-section" id="reveal-section" style="display:none;">
         <button class="reveal-btn" id="reveal-btn" onclick="askReveal()">💡 Reveal Answer</button>
         <div class="answer-box" id="answer-box">
           <div class="answer-label">Answer</div>
@@ -866,12 +878,19 @@
     const q = currentTopic.questions[currentIndex];
     const btn = document.getElementById('done-btn');
     const txt = document.getElementById('done-btn-text');
+    const revealSection = document.getElementById('reveal-section');
+    const lockedMsg = document.getElementById('reveal-locked');
+
     if (doneIds.has(q.id)) {
       btn.classList.add('is-done');
       txt.textContent = 'Done ✓ — click to unmark';
+      revealSection.style.display = 'block';
+      lockedMsg.style.display = 'none';
     } else {
       btn.classList.remove('is-done');
       txt.textContent = 'Mark as done ✓';
+      revealSection.style.display = 'none';
+      lockedMsg.style.display = 'block';
     }
   }
 
