@@ -707,6 +707,7 @@
 
 <script>
   const API_URL = 'https://script.google.com/macros/s/AKfycbzkg-Om6K3JrY1diCC_q4-HzRMv94Fa5zd2IrxzXNBQtUQ24vVog5mtsEZz90SRYcna3Q/exec';
+  const PROXY = 'https://corsproxy.io/?';
 
   let allQuestions = [];
   let topics = [];
@@ -715,23 +716,11 @@
   let currentStudent = '';
   let doneIds = new Set();
 
-  // ---- JSONP ----
-  function jsonp(url) {
-    return new Promise((resolve, reject) => {
-      const cbName = 'cb_' + Math.random().toString(36).slice(2);
-      const script = document.createElement('script');
-      const timeout = setTimeout(() => { cleanup(); reject(new Error('Timeout')); }, 10000);
-      window[cbName] = (data) => { cleanup(); resolve(data); };
-      function cleanup() {
-        clearTimeout(timeout);
-        delete window[cbName];
-        if (script.parentNode) script.parentNode.removeChild(script);
-      }
-      script.onerror = () => { cleanup(); reject(new Error('Error')); };
-      const sep = url.includes('?') ? '&' : '?';
-      script.src = url + sep + 'callback=' + cbName + '&t=' + Date.now();
-      document.head.appendChild(script);
-    });
+  // ---- FETCH via CORS proxy (works on all browsers including Safari) ----
+  async function apiFetch(params) {
+    const url = API_URL + '?' + new URLSearchParams(params).toString();
+    const res = await fetch(PROXY + encodeURIComponent(url));
+    return await res.json();
   }
 
   // ---- INIT ----
@@ -743,7 +732,7 @@
 
   async function loadStudents(savedName) {
     try {
-      const students = await jsonp(`${API_URL}?action=getStudents`);
+      const students = await apiFetch({action: 'getStudents'});
       const select = document.getElementById('student-select');
       select.innerHTML = '<option value="">Select your name...</option>';
       students.forEach(name => {
@@ -769,7 +758,7 @@
 
   async function loadQuestions() {
     try {
-      allQuestions = await jsonp(`${API_URL}?action=getQuestions`);
+      allQuestions = await apiFetch({action: 'getQuestions'});
       buildTopics();
     } catch (err) {
       document.getElementById('topic-grid').innerHTML = '<div class="empty-state" style="grid-column:1/-1;"><div class="icon">⚠️</div>Could not load questions.</div>';
@@ -810,7 +799,7 @@
 
   async function loadProgress() {
     try {
-      const ids = await jsonp(`${API_URL}?action=getProgress&name=${encodeURIComponent(currentStudent)}`);
+      const ids = await apiFetch({action: 'getProgress', name: currentStudent});
       doneIds = new Set(ids);
     } catch (err) {
       doneIds = new Set();
@@ -927,12 +916,12 @@
       doneIds.delete(q.id);
       updateDoneButton();
       showToast('Unmarked — give it another go!');
-      try { await jsonp(`${API_URL}?action=unmarkDone&name=${encodeURIComponent(currentStudent)}&questionId=${encodeURIComponent(q.id)}`); } catch(e) {}
+      try { await apiFetch({action: 'unmarkDone', name: currentStudent, questionId: q.id}); } catch(e) {}
     } else {
       doneIds.add(q.id);
       updateDoneButton();
       showToast('Nice work! Added to your bank 🎉');
-      try { await jsonp(`${API_URL}?action=markDone&name=${encodeURIComponent(currentStudent)}&questionId=${encodeURIComponent(q.id)}`); } catch(e) {}
+      try { await apiFetch({action: 'markDone', name: currentStudent, questionId: q.id}); } catch(e) {}
     }
   }
 
@@ -952,7 +941,7 @@
     document.getElementById('reveal-btn').disabled = true;
 
     try {
-      const data = await jsonp(`${API_URL}?action=getAnswer&questionId=${encodeURIComponent(q.id)}`);
+      const data = await apiFetch({action: 'getAnswer', questionId: q.id});
 
       document.getElementById('answer-value').textContent = data.answer || '—';
 
