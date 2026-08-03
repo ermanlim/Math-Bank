@@ -707,7 +707,6 @@
 
 <script>
   const API_URL = 'https://script.google.com/macros/s/AKfycbzkg-Om6K3JrY1diCC_q4-HzRMv94Fa5zd2IrxzXNBQtUQ24vVog5mtsEZz90SRYcna3Q/exec';
-  const PROXY = 'https://corsproxy.io/?';
 
   let allQuestions = [];
   let topics = [];
@@ -716,11 +715,34 @@
   let currentStudent = '';
   let doneIds = new Set();
 
-  // ---- FETCH via CORS proxy (works on all browsers including Safari) ----
+  // ---- JSONP (works on Chrome) with fetch fallback (for Safari) ----
+  function jsonp(url) {
+    return new Promise((resolve, reject) => {
+      const cbName = 'cb_' + Math.random().toString(36).slice(2);
+      const script = document.createElement('script');
+      const timeout = setTimeout(() => { cleanup(); reject(new Error('Timeout')); }, 10000);
+      window[cbName] = (data) => { cleanup(); resolve(data); };
+      function cleanup() {
+        clearTimeout(timeout);
+        delete window[cbName];
+        if (script.parentNode) script.parentNode.removeChild(script);
+      }
+      script.onerror = () => { cleanup(); reject(new Error('Error')); };
+      const sep = url.includes('?') ? '&' : '?';
+      script.src = url + sep + 'callback=' + cbName + '&t=' + Date.now();
+      document.head.appendChild(script);
+    });
+  }
+
   async function apiFetch(params) {
     const url = API_URL + '?' + new URLSearchParams(params).toString();
-    const res = await fetch(PROXY + encodeURIComponent(url));
-    return await res.json();
+    try {
+      return await jsonp(url);
+    } catch(e) {
+      // fallback: try fetch directly
+      const res = await fetch(url);
+      return await res.json();
+    }
   }
 
   // ---- INIT ----
